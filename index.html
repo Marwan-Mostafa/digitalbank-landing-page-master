@@ -10,20 +10,56 @@
   </head>
   <body>
     <header class="flex bg-white justify-around py-8 z-10">
-      <div>
-        <img src="/images/logo-dark.svg" alt="Logo">
-      </div>
-      <div class="flex flex-row justify-between gap-10 text-[#9698a6]">
-        <div>Home</div>
-        <div>About</div>
-        <div>Contact</div>
-        <div>Blog</div>
-        <div>Careers</div>
+
+      <div class="group relative flex items-center justify-center px-14 rounded-2xl shadow-lg hover:shadow-[0_8px_30px_rgba(0,0,0,0.6)] transition-all duration-500 hover:-translate-y-1 cursor-pointer">
+        <img src="/images/logo-dark.svg" alt="Logo" class="w-24 sm:w-28 transition-all duration-500 group-hover:scale-110 group-hover:opacity-90" />
+
+        <span class="absolute inset-0 rounded-2xl border border-transparent group-hover:border-blue-50/50 group-hover:shadow-[0_0_30px_5px_rgba(37,99,235,0.5)] transition-all duration-500"></span>
       </div>
 
-      <div>
-        <button type="button" class="text-white font-semibold bg-[#32d25d] px-7 py-3 -my-3 rounded-full text-sm">Request Invite</button>
+
+      <div class="flex flex-row justify-between items-center gap-10 text-[#9698a6] font-medium tracking-wide">
+        <div class="group relative cursor-pointer transition-all duration-300 hover:text-gray-700">
+          Home
+          <span class="absolute left-0 bottom-[-6px] h-[2px] w-0 bg-gradient-to-r from-teal-500 to-gray-600 transition-all duration-300 group-hover:w-full"></span>
+        </div>
+
+        <div class="group relative cursor-pointer transition-all duration-300 hover:text-gray-700">
+          About
+          <span class="absolute left-0 bottom-[-6px] h-[2px] w-0 bg-gradient-to-r from-teal-500 to-gray-600 transition-all duration-500 group-hover:w-full"></span>
+        </div>
+
+        <div class="group relative cursor-pointer transition-all duration-300 hover:text-gray-700">
+          Contact
+          <span class="absolute left-0 bottom-[-6px] h-[2px] w-0 bg-gradient-to-r from-teal-500 to-gray-600 transition-all duration-300 group-hover:w-full"></span>
+        </div>
+
+        <div class="group relative cursor-pointer transition-all duration-300 hover:text-gray-700">
+          Blog
+          <span class="absolute left-0 bottom-[-6px] h-[2px] w-0 bg-gradient-to-r from-teal-500 to-gray-600 transition-all duration-300 group-hover:w-full"></span>
+        </div>
+
+        <div class="group relative cursor-pointer transition-all duration-300 hover:text-gray-700">
+          Careers
+          <span class="absolute left-0 bottom-[-6px] h-[2px] w-0 bg-gradient-to-r from-teal-500 to-gray-600 transition-all duration-300 group-hover:w-full"></span>
+        </div>
       </div>
+
+
+      <div>
+        <button
+          type="button"
+          class="relative overflow-hidden text-white font-semibold px-8 py-3 rounded-full text-sm shadow-lg
+                bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500
+                hover:from-lime-500 hover:to-emerald-500
+                transition-all duration-500 ease-out hover:scale-[1.05]
+                active:scale-95 active:shadow-inner group"
+        >
+          <span class="relative z-10">Request Invite</span>
+          <span class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        </button>
+      </div>
+
     </header>
 
     <section class="grid grid-cols-2 mb-2 z-5">
@@ -33,7 +69,19 @@
           Take your financial life online. Your Digitalbank account will be a one-stop-shop 
           for spending, saving, budgeting, investing, and much more.
         </p>
-        <button type="button" class="bg-[#32d25d] relative -left-40 py-3 px-6 text-white font-semibold rounded-full">Request Invite</button>
+
+        <button
+          type="button"
+          class="relative overflow-hidden text-white font-semibold px-8 py-3 rounded-full text-sm shadow-lg
+                bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500
+                hover:from-lime-500 hover:to-emerald-500
+                transition-all duration-500 ease-out hover:scale-[1.05]
+                active:scale-95 active:shadow-inner group"
+        >
+          <span class="relative z-10">Request Invite</span>
+          <span class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        </button>
+
       </div>
       <div class="flex absolute -right-29 -z-4">
         <img src="images/image-mockups.png" alt="" class="z-2 -my-40">
@@ -148,17 +196,55 @@
           <img src="images/icon-instagram.svg" alt="">
         </div>
       </div>
-      <div class="text-white px-20 py-10 grid grid-cols-2 gap-x-25 gap-y-5">
-        <div>About Us</div>
-        <div>Contact</div>
-        <div>Blog</div>
-        <div>Careers</div>
-        <div>Support</div>
-        <div>Privacy Policy</div>
-      </div>
+      <div class="text-white px-20 py-14">
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-x-4 gap-y-6 text-sm font-medium">
+    
+    <div class="group relative cursor-pointer text-gray-300 hover:text-white transition-all duration-500 ease-out">
+      About Us
+      <span class="absolute left-0 bottom-[-5px] h-[1.5px] w-0 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(45,255,196,0.6)]"></span>
+    </div>
+
+    <div class="group relative cursor-pointer text-gray-300 hover:text-white transition-all duration-500 ease-out">
+      Contact
+      <span class="absolute left-0 bottom-[-5px] h-[1.5px] w-0 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(45,255,196,0.6)]"></span>
+    </div>
+
+    <div class="group relative cursor-pointer text-gray-300 hover:text-white transition-all duration-500 ease-out">
+      Blog
+      <span class="absolute left-0 bottom-[-5px] h-[1.5px] w-0 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(45,255,196,0.6)]"></span>
+    </div>
+
+    <div class="group relative cursor-pointer text-gray-300 hover:text-white transition-all duration-500 ease-out">
+      Careers
+      <span class="absolute left-0 bottom-[-5px] h-[1.5px] w-0 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(45,255,196,0.6)]"></span>
+    </div>
+
+    <div class="group relative cursor-pointer text-gray-300 hover:text-white transition-all duration-500 ease-out">
+      Support
+      <span class="absolute left-0 bottom-[-5px] h-[1.5px] w-0 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(45,255,196,0.6)]"></span>
+    </div>
+
+    <div class="group relative cursor-pointer text-gray-300 hover:text-white transition-all duration-500 ease-out">
+      Privacy Policy
+      <span class="absolute left-0 bottom-[-5px] h-[1.5px] w-0 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_rgba(45,255,196,0.6)]"></span>
+    </div>
+
+  </div>
+</div>
+
       <div class="relative left-[350px] top-[30px]">
-        <button type="button" class="bg-[#32d25d] relative mb-5 -left-20 py-3 px-10 text-white font-semibold rounded-full">Request Invite</button>
-        <p class="text-white absolute -left-40 p-1">© Digitalbank. All Rights Reserved</p>
+        <button
+          type="button"
+          class="relative overflow-hidden text-white font-semibold px-8 py-3 rounded-full text-sm shadow-lg
+                bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500
+                hover:from-lime-500 hover:to-emerald-500 right-20 top-10
+                transition-all duration-500 ease-out hover:scale-[1.05]
+                active:scale-95 active:shadow-inner group"
+        >
+          <span class="relative z-10">Request Invite</span>
+          <span class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        </button>
+
       </div>
     </footer>
 
