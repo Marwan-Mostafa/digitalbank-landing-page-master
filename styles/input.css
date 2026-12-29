@@ -1,0 +1,204 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../scripts";
+
+@theme {
+    --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: hsl(233 26% 24%);
+    --color-green: hsl(136 64% 51%);
+    --color-green-dark: hsl(145 72% 28%);
+    --color-cyan: hsl(192 69% 51%);
+    /* Darker than the design's hsl(233 8% 62%), which is too faint to read. */
+    --color-muted: hsl(233 8% 42%);
+    --color-mist: hsl(220 16% 96%);
+    --color-snow: hsl(0 0% 98%);
+
+    /* Each size grows from the phone value to the desktop value. */
+    --text-h1: clamp(2.5rem, 2.15rem + 1.5vw, 3.5rem);
+    --text-h2: clamp(2rem, 1.82rem + 0.75vw, 2.5rem);
+
+    --shadow-lift: 0 24px 40px -16px rgb(45 49 77 / 0.3);
+
+    --default-transition-duration: 250ms;
+    --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+
+    body {
+        @apply bg-snow font-sans leading-[1.6] text-muted;
+    }
+
+    h1, h2, h3 {
+        @apply text-ink;
+    }
+
+    h1, h2 {
+        @apply font-light tracking-tight text-balance;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--focus, var(--color-ink));
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *, ::before, ::after, ::backdrop {
+            transition: none !important;
+        }
+    }
+}
+
+/* The centred column every section uses: 1116px wide plus the side space. */
+@utility container-page {
+    @apply mx-auto w-full max-w-[1164px] px-6;
+}
+
+@layer components {
+    /* The light layer on top fades in on hover: gradients cannot be animated. */
+    .btn {
+        @apply relative isolate inline-flex min-h-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-tr from-cyan to-green px-8 text-sm font-bold text-white transition
+            before:absolute before:inset-0 before:-z-1 before:bg-white before:opacity-0 before:transition-opacity
+            hover:shadow-[0_12px_24px_-8px] hover:shadow-cyan/70 hover:before:opacity-20
+            motion-safe:hover:-translate-y-0.5 active:translate-y-0 active:shadow-none;
+    }
+
+    /* Phone menu: a card over a fading backdrop. Desktop: a row in the header. */
+    .menu {
+        @apply invisible fixed inset-x-0 top-16 bottom-0 bg-linear-to-b from-ink to-ink/10 p-6 opacity-0 transition-[opacity,visibility]
+            data-open:visible data-open:opacity-100
+            lg:visible lg:static lg:bg-none lg:p-0 lg:opacity-100;
+    }
+
+    .menu ul {
+        @apply flex flex-col rounded-md bg-white py-6 text-center text-lg text-ink transition motion-safe:max-lg:-translate-y-3
+            lg:flex-row lg:gap-8 lg:py-0 lg:text-sm lg:text-muted;
+    }
+
+    .menu[data-open] ul {
+        @apply translate-y-0;
+    }
+
+    .menu a {
+        @apply relative flex min-h-11 items-center justify-center transition-colors hover:text-green-dark
+            lg:min-h-20 lg:hover:text-ink
+            lg:after:absolute lg:after:inset-x-0 lg:after:bottom-0 lg:after:h-1 lg:after:origin-left lg:after:scale-x-0 lg:after:bg-linear-to-r lg:after:from-green lg:after:to-cyan lg:after:transition-transform
+            lg:hover:after:scale-x-100;
+    }
+
+    .feature img {
+        @apply size-18 rounded-full transition;
+    }
+
+    .feature:hover img {
+        @apply shadow-[0_14px_24px_-8px] shadow-cyan/60 motion-safe:-translate-y-1 motion-safe:scale-105;
+    }
+
+    .feature h3 {
+        @apply mt-8 text-xl leading-tight font-normal lg:mt-10 lg:text-2xl;
+    }
+
+    .feature p {
+        @apply mt-4 lg:mt-6;
+    }
+
+    .article {
+        @apply flex flex-col overflow-hidden rounded-md bg-white transition hover:shadow-lift motion-safe:hover:-translate-y-1.5;
+    }
+
+    .article-image {
+        @apply overflow-hidden;
+    }
+
+    .article-image img {
+        @apply h-50 w-full object-cover transition duration-500;
+    }
+
+    .article:hover .article-image img {
+        @apply motion-safe:scale-105;
+    }
+
+    .article-text {
+        @apply px-5 pt-6 pb-8 text-sm leading-normal max-lg:px-7;
+    }
+
+    .article h3 {
+        @apply mt-2 mb-2 text-[17px] leading-tight font-normal transition-colors;
+    }
+
+    .article:hover h3 {
+        @apply text-green-dark;
+    }
+
+    .footer-link {
+        @apply inline-flex min-h-10 items-center transition-colors hover:text-green;
+    }
+
+    .social {
+        @apply flex size-11 items-center justify-center transition hover:text-green motion-safe:hover:-translate-y-0.5;
+    }
+
+    .field {
+        @apply mt-2 w-full rounded-lg border border-ink/50 bg-white px-4 py-3 font-normal transition hover:border-ink focus:border-ink;
+    }
+
+    .field:user-invalid {
+        @apply border-red-700;
+    }
+}
+
+/* Invite dialog: fades and rises in, and back out. */
+.invite-dialog {
+    @apply m-auto w-[min(100%-2rem,28rem)] rounded-xl bg-white p-6 text-muted opacity-0 shadow-lift sm:p-9 motion-safe:translate-y-6;
+    transition: opacity 250ms, translate 250ms, overlay 250ms allow-discrete, display 250ms allow-discrete;
+
+    &::backdrop {
+        background: rgb(45 49 77 / 0.7);
+    }
+
+    &[open] {
+        @apply translate-y-0 opacity-100;
+    }
+
+    @starting-style {
+        &[open] {
+            @apply opacity-0 motion-safe:translate-y-6;
+        }
+    }
+}
+
+html:has(.invite-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+/* Hero: artwork above the text on phones, beside it from 1024px.
+   Only the sides are clipped, so the front phone can overlap the next section. */
+.hero {
+    @apply relative z-1 overflow-x-clip;
+}
+
+.hero-art {
+    @apply relative h-[clamp(17.5rem,60vw,26rem)] bg-[url(../images/bg-intro-mobile.svg)] bg-size-[100%_auto] bg-position-[left_0_bottom_-21vw] bg-no-repeat
+        sm:bg-[url(../images/bg-intro-desktop.svg)] sm:bg-size-[796px_auto] sm:bg-position-[left_calc(50vw-353px)_bottom_-60px]
+        lg:absolute lg:inset-y-0 lg:right-0 lg:left-[max(50%-100px,100%-1271px)] lg:h-auto lg:bg-auto lg:bg-position-[4px_-259px];
+}
+
+.hero-art img {
+    @apply pointer-events-none absolute -bottom-[5vw] left-1/2 w-[min(92vw,30rem)] max-w-none -translate-x-1/2
+        sm:-bottom-15
+        lg:-top-41.25 lg:bottom-auto lg:left-46 lg:w-[767px] lg:translate-x-0;
+}
